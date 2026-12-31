@@ -1,17 +1,29 @@
 [project]
-name = "new"
+name = "stock-prediction-ai"
 version = "0.1.0"
-description = "Add your description here"
+description = "Stock data ingestion, sliding-window preparation, and Flask API"
 readme = "README.md"
 authors = [
     { name = "monarkkurosaki", email = "monarkyadav@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "flask>=3.1.0",
+    "numpy>=2.5.5",
+    "pandas",
+    "scikit-learn>=1.10.0",
+    "torch>=2.16.0",
+    "yfinance",
+]
 
 [project.scripts]
-new = "new:main"
+ingest = "src.data.ingestion:main"
 
 [build-system]
 requires = ["uv_build>=0.13.15,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "src"
+module-root = ""
+source-exclude = ["**/.DS_Store"]
